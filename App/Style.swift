@@ -2,7 +2,8 @@ import SwiftUI
 
 extension Color {
     static func adaptive(light: UInt32, dark: UInt32) -> Color {
-        Color(uiColor: UIColor { traits in
+        // Sendable, because SwiftUI also asks for colors on its rendering thread, during animations.
+        Color(uiColor: UIColor { @Sendable traits in
             let hex = traits.userInterfaceStyle == .dark ? dark : light
             return UIColor(red: CGFloat(hex >> 16 & 255) / 255, green: CGFloat(hex >> 8 & 255) / 255,
                            blue: CGFloat(hex & 255) / 255, alpha: 1)
@@ -153,7 +154,7 @@ struct CapsulePicker<Value: Hashable>: View {
 }
 
 /// Places views one after another and continues on the next line when a line is full.
-struct FlowLayout: Layout {
+nonisolated struct FlowLayout: Layout {
     var spacing: CGFloat = 8
     var isCentered = false
 

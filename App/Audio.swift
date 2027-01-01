@@ -117,7 +117,8 @@ enum SystemVoice {
         let writer = SpeechFileWriter(url: url)
         try await withCheckedThrowingContinuation { done in
             writer.done = done
-            synthesizer.write(utterance) { writer.receive($0) }
+            // Sendable, because the synthesizer may call this on any thread.
+            synthesizer.write(utterance) { @Sendable buffer in writer.receive(buffer) }
         }
         // Released only now: the synthesizer stops if nothing holds on to it.
         withExtendedLifetime(synthesizer) {}
