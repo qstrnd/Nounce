@@ -20,6 +20,7 @@
 		8FB5C2742C649C8346C2B46E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1D7330DFDEB463A6E7730D /* HomeView.swift */; };
 		AF995A4E401BC39C7349779F /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1AB87264A8F1B26A47325FD /* PracticeView.swift */; };
 		DACE5B351DA5A32412D3A578 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FF771EFE40719DA18BF9E3 /* ComparisonView.swift */; };
+		F4B22DD118BDFEF0C37AE1E9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E727F8EB30A902773D603201 /* PrivacyInfo.xcprivacy */; };
 		F74E59C2DFC1F3398123F0D9 /* ScoreCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6437AA766DF74A793CDF6C09 /* ScoreCard.swift */; };
 /* End PBXBuildFile section */
 
@@ -40,6 +41,7 @@
 		C4DAE20950A74E61064677F5 /* WordList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordList.swift; sourceTree = "<group>"; };
 		D663253FC0C8011A68A5BC0E /* Nounce.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Nounce.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D9514E43FC7F79D255AA0A90 /* SpeechCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SpeechCore; path = SpeechCore; sourceTree = SOURCE_ROOT; };
+		E727F8EB30A902773D603201 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +93,7 @@
 				AD82D99C800CD5A3EF917EE1 /* Keys.swift */,
 				191C62F8365D33967E283ABB /* NounceApp.swift */,
 				C1AB87264A8F1B26A47325FD /* PracticeView.swift */,
+				E727F8EB30A902773D603201 /* PrivacyInfo.xcprivacy */,
 				BFEFBFED0B5CA6D37F9531A7 /* RunView.swift */,
 				6437AA766DF74A793CDF6C09 /* ScoreCard.swift */,
 				506EC2EB853CC4BF9482C0A6 /* SettingsView.swift */,
@@ -133,6 +136,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					2C10315FE6376AB11FFE36FB = {
+						DevelopmentTeam = C8ZP5CBZNS;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -165,6 +169,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3FAA2E5BA5CA6D894DA9E455 /* Assets.xcassets in Resources */,
+				F4B22DD118BDFEF0C37AE1E9 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -262,14 +267,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = C8ZP5CBZNS;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = local.nounce.Nounce;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qstrnd.Nounce;
 				SDKROOT = iphoneos;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_VERSION = 6.0;
@@ -339,14 +345,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = C8ZP5CBZNS;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = local.nounce.Nounce;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qstrnd.Nounce;
 				SDKROOT = iphoneos;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_VERSION = 6.0;

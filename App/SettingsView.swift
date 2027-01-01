@@ -69,7 +69,11 @@ struct SettingsView: View {
 
     private var dictionary: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle("Merriam-Webster")
+            HStack {
+                SectionTitle("Merriam-Webster")
+                Spacer()
+                Image(.merriamWebster).resizable().frame(width: 50, height: 50).accessibilityHidden(true)
+            }
             TextField("Learner's key", text: $keys.learners).keyField()
             TextField("Collegiate key", text: $keys.collegiate).keyField()
             Text(verbatim: "Learner's writes /ˈkæʃ/, Collegiate writes \\ ˈkash \\. One is enough.")

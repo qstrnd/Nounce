@@ -10,7 +10,7 @@ struct Keys: Codable, Equatable {
 
     private static let query: [CFString: Any] = [
         kSecClass: kSecClassGenericPassword,
-        kSecAttrService: "local.nounce.keys",
+        kSecAttrService: "com.qstrnd.Nounce.keys",
         kSecAttrAccount: "keys",
     ]
 

@@ -1,7 +1,7 @@
 # Source of Nounce.xcodeproj. After changing it or adding files, run: xcodegen
 name: Nounce
 options:
-  bundleIdPrefix: local.nounce
+  bundleIdPrefix: com.qstrnd
   deploymentTarget: { iOS: "26.0" }
 packages:
   SpeechCore: { path: SpeechCore }
@@ -17,16 +17,19 @@ targets:
         CFBundleDisplayName: Nounce
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false  # only HTTPS and CryptoKit, which are part of iOS
+        LSRequiresIPhoneOS: true
         UILaunchScreen: {}
         NSMicrophoneUsageDescription: Your recording is compared with the reference pronunciation. It stays on this iPhone.
     settings:
       SWIFT_VERSION: "6.0"
       SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
       CODE_SIGN_STYLE: Automatic
+      DEVELOPMENT_TEAM: C8ZP5CBZNS  # replace with your own to run it on a device
       TARGETED_DEVICE_FAMILY: "1"
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-      MARKETING_VERSION: "0.1"
-      CURRENT_PROJECT_VERSION: "1"
+      MARKETING_VERSION: "1.0"
+      CURRENT_PROJECT_VERSION: "2"
 schemes:
   Nounce:
     build:

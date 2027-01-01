@@ -35,7 +35,7 @@ SwiftUI and a separate Swift package for the audio analysis, without third-party
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The Merriam-Webster logo is not covered: it belongs to Merriam-Webster and is shown as their API requires.
 
 ---
 

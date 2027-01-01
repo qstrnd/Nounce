@@ -6,9 +6,9 @@
 
 App IDs belong to one Apple developer account, so use your own:
 
-1. In `project.yml`, replace `local.nounce` with a prefix of your own, for example `com.example`.
-2. Run `xcodegen` and open `Nounce.xcodeproj` in Xcode.
-3. Under **Signing & Capabilities**, choose your team. Then choose your iPhone and click **Run**.
+1. In `project.yml`, replace the `DEVELOPMENT_TEAM` with yours and `com.qstrnd` with a prefix of your own, for example
+   `com.example`.
+2. Run `xcodegen`, open `Nounce.xcodeproj` in Xcode, choose your iPhone and click **Run**.
 
 The simulator needs none of this.
 

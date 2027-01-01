@@ -230,7 +230,8 @@ struct DictionaryView: View {
         } else if !model.words.isEmpty {
             VStack(spacing: 8) {
                 if model.words.count == 1 { single(model.words[0]) } else { sentence }
-                Text("Merriam-Webster").font(.caption2).foregroundStyle(.tertiary)
+                Image(.merriamWebster).resizable().frame(width: 50, height: 50)
+                    .accessibilityLabel("Merriam-Webster")
             }
         }
     }
