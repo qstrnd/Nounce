@@ -12,8 +12,8 @@ final class Player: NSObject, AVAudioPlayerDelegate {
 
     func play(_ urls: [URL], rate: Float = 1) throws {
         stop()
-        // Plays even when the ring/silent switch is set to silent.
-        try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+        // Plays even when the ring/silent switch is set to silent, and together with music from other apps.
+        try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .mixWithOthers)
         try AVAudioSession.sharedInstance().setActive(true)
         queue = urls
         self.rate = rate
@@ -60,9 +60,13 @@ final class Recorder {
             throw SpeechError.service("Microphone access is off. Turn it on in Settings › Apps › Nounce.")
         }
         // Measurement mode turns off voice processing that would change the recording.
+        // Music from other apps gets quieter. With wireless headphones the iPhone's own microphone records:
+        // theirs would switch the headphones to call quality, which interrupts the music.
         try AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .measurement,
-                                                        options: [.defaultToSpeaker, .allowBluetoothHFP])
+                                                        options: [.defaultToSpeaker, .allowBluetoothA2DP, .duckOthers])
         try AVAudioSession.sharedInstance().setActive(true)
+        // Also brings the music back if recording fails to start.
+        defer { if !isRecording { endSession() } }
         let recorder = try AVAudioRecorder(url: url, settings: [
             AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: 44_100,
             AVNumberOfChannelsKey: 1, AVLinearPCMBitDepthKey: 16,
@@ -84,9 +88,16 @@ final class Recorder {
     }
 
     func stop() {
-        recorder?.stop()
-        recorder = nil
+        guard let recorder else { return }
+        recorder.stop()
+        self.recorder = nil
         isRecording = false
+        endSession()
+    }
+
+    /// Brings music from other apps back to its volume.
+    private func endSession() {
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 }
 
