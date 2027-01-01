@@ -1,0 +1,22 @@
+# Keys for Amazon and Merriam-Webster are entered in the app and never belong here
+.env
+.env.*
+*.local.json
+
+# Apple signing keys and certificates
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+
+# Xcode
+.DS_Store
+.build/
+build/
+DerivedData/
+xcuserdata/
+*.xcarchive
+*.ipa
+
+# Settings that stay on this Mac
+.claude/
